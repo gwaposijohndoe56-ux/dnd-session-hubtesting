@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Dragon's Throat Tavern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="tavern-container">
+        <h1>The Dragon's Throat Tavern</h1>
+
+        <!-- Login Section -->
+        <div id="auth-section" class="auth-box">
+            <h2>Identify Yourself, Traveler</h2>
+            <input type="email" id="email" placeholder="Email (Scroll)">
+            <input type="password" id="password" placeholder="Passphrase">
+            <br><br>
+            <button onclick="handleLogin(email.value, password.value, 'player')">Join as Player</button>
+            <button onclick="handleLogin(email.value, password.value, 'dm')" style="background:var(--blood)">Enter as Dungeon Master</button>
+        </div>
+
+        <!-- Main Tavern Hub -->
+        <div id="tavern-main" style="display:none">
+            <div id="lobby-view">
+                <div class="party-board">
+                    <div class="notice-board">
+                        <h2>The Notice Board (Queue)</h2>
+                        <div id="player-list">
+                            <!-- Players injected here -->
+                        </div>
+                        <div id="player-panel" style="display:none">
+                            <button id="readyBtn" onclick="toggleReady()">I AM READY</button>
+                        </div>
+                    </div>
+
+                    <div class="messenger">
+                        <h2>Tavern Chatter</h2>
+                        <div class="chat-box" id="chat"></div>
+                        <input type="text" id="chatInput" placeholder="Send a raven...">
+                    </div>
+                </div>
+
+                <!-- DM Panel Inside Lobby -->
+                <div id="dm-panel" class="dm-panel" style="display:none">
+                    <h2>Master's Grimoire</h2>
+                    <p>Manage the souls in your queue.</p>
+                    <button onclick="startSession()" style="width:100%; font-size: 1.5rem;">START SESSION (SUMMON PARTY)</button>
+                </div>
+            </div>
+
+            <!-- Video Call Room -->
+            <div id="video-grid">
+                <div class="video-container">
+                    <h3>You</h3>
+                    <video id="localVideo" autoplay playsinline></video>
+                </div>
+                <!-- Remote videos will be appended here via JS -->
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
